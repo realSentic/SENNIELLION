@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENNIELLION</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<canvas id="ocean" aria-hidden="true"></canvas>
+<div id="game">
+<header>
+<div class="stat">DEPTH<div><span id="meters">0</span> m</div><span id="zone">Surface</span></div>
+<div class="stat">SCORE<div id="score">0</div></div>
+</header>
+<div class="gauge" aria-hidden="true"><div id="mark"></div></div>
+<main>
+<h1 aria-label="SENNIELLION"><svg id="logo" viewBox="-4 -4 71 17" aria-hidden="true"></svg></h1>
+<p class="tag">5 questions <em>✦</em> 25 seconds each</p>
+<div id="buddy"><img alt="Sennie wearing sunglasses" src="mascot.png"><i>✦</i><i>✦</i><i>✦</i></div>
+<section id="panel">
+<button class="go" id="play">Dive in <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 2l8 6 8-6M2 10l8 6 8-6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+<button id="help">How to play</button>
+</section>
+</main>
+</div>
+<dialog id="rules"><nav><small>HOW TO PLAY</small><button aria-label="Close" onclick="rules.close()">×</button></nav>
+<p>Answer each question in 25 seconds. The clock pauses while your guess is checked. If it doesn’t fit, try again with the time left.</p><p>Small typos can be corrected automatically. Each point takes Sennie 10 metres deeper.</p><aside></aside><p>Gemini checks your guesses and awards up to 100 points for an exceptional answer.</p></dialog>
+<div id="ending" aria-live="polite"></div>
+<script src="content.js"></script><script src="sea.js"></script><script src="game.js"></script>
+</body></html>
