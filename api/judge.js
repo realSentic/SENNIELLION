@@ -9,7 +9,7 @@ Too Clever (15) seems obscure but many players think of it.
 Schooler (30) moderately uncommon.
 Rare (60) genuinely uncommon.
 Deep Cut (85) highly obscure.
-One in a Senniellion (100) an exceptionally rare, distinctive, verifiably real and satisfying answer. Reserve this for exceptional finds.`
+One in a Krillion (100) an exceptionally rare, distinctive, verifiably real and satisfying answer. Reserve this for exceptional finds.`
 async function judge(i,a){
  const model=process.env.GEMINI_MODEL||'gemini-3.1-flash-lite'
  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',{
@@ -48,3 +48,4 @@ module.exports=async function handler(req,res){
    fail(503)
  }
 }
+

@@ -63,18 +63,6 @@ form button:disabled{cursor:wait;opacity:.6}
 #panel p.result{font:bold 18px var(--mono);color:#ffec9b;margin:18px auto 24px}
 #panel .go{min-width:min(245px,95%)}
 #ending{overflow:auto;display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity 1s,background .8s;background:white;color:#922748;font:italic bold clamp(25px,5vw,49px) Georgia}
-#ending.pink{background:#ffdae6}
-#ending.show{opacity:1;pointer-events:auto}
-#ending strong{font:900 19vw Georgia;letter-spacing:-.06em;animation:enter 1s}
-article{width:min(90vw,620px);padding:50px 0;animation:enter 1s}
-article small{color:#922748}
-figure{margin:26px auto;width:min(75vw,360px);padding:12px 12px 32px;transform:rotate(-3deg);background:white;box-shadow:0 10px 34px #9f31492b}
-#slide{aspect-ratio:1;display:grid;place-items:center;font:100px Georgia;color:#ed607b}
-#slide img{width:100%;height:100%;object-fit:contain;min-height:0}
-article nav{max-width:310px;margin:auto;font:16px monospace}
-article button{background:#fff8f8}
-#letter{white-space:pre-wrap;text-align:left;font:21px/1.7 Georgia;overflow-wrap:anywhere;margin:36px auto}
-article>button{font:16px sans-serif;padding:14px 22px;border-radius:28px}
 @keyframes enter{from{opacity:0;translate:0 14px}}
 @keyframes bob{50%{transform:translateY(-9px)}}
 @keyframes twinkle{50%{transform:scale(.48);opacity:.65}}
@@ -111,3 +99,54 @@ main{padding:50px 0 16px}
 @media(max-width:405px){.playing h1{width:34vw}}
 @media(max-width:335px){.playing h1{display:none}}
 @media(max-height:600px) and (max-width:559px){main:not(.playing main){padding-top:86px}}
+
+#panel[data-rank]{border-color:var(--aura);box-shadow:0 6px #01112c,0 0 34px color-mix(in srgb,var(--aura) 36%,transparent)}
+#panel[data-rank] .result{color:var(--aura);animation-duration:1s;animation-fill-mode:both}
+[data-rank="0"] .result{animation-name:floatUp}
+[data-rank="1"] .result{animation-name:wiggle}
+[data-rank="2"] .result{animation-name:swim}
+[data-rank="3"] .result{animation-name:prism}
+[data-rank="4"] .result{animation-name:portal}
+#panel[data-rank="5"] .result{animation:coronation 1.4s both;font-size:21px}
+.sparkles,.radiance{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.sparkles span{position:absolute;color:var(--aura,#fff);text-shadow:0 0 10px currentColor}
+.radiance{overflow:hidden;border-radius:12px;z-index:-1}
+.radiance:before,.rays{content:"";position:absolute;inset:-160vmax;background:repeating-conic-gradient(#fff9 0deg,transparent 6deg,transparent 13deg);animation:turn 42s linear infinite}
+.radiance:before{inset:-500px;opacity:.23}
+@keyframes floatUp{from{opacity:0;transform:translateY(24px)}}
+@keyframes wiggle{0%,50%{transform:rotate(-8deg)}25%,75%{transform:rotate(8deg)}}
+@keyframes swim{from{transform:translateX(-35%);opacity:0}65%{transform:translateX(8%)}}
+@keyframes prism{from{transform:rotateX(270deg) scale(.5)}70%{transform:rotateX(-20deg) scale(1.15);text-shadow:0 0 16px currentColor}}
+@keyframes portal{from{filter:blur(15px);transform:scale(2);opacity:0}60%{transform:scale(.85);text-shadow:0 0 20px currentColor}}
+@keyframes coronation{from{opacity:0;letter-spacing:-6px;transform:scale(.2)}55%{transform:scale(1.12);text-shadow:0 0 18px gold}}
+@keyframes turn{to{transform:rotate(360deg)}}
+#ending.show{opacity:1;pointer-events:auto}
+#ending.gold{background:#ffdf48;color:#783607}
+.heaven{position:absolute;inset:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#fffde6,#fff39188 65%,transparent);transition:opacity .8s,transform .8s}
+.heaven.dissolve{opacity:0;transform:scale(1.1)}
+.heaven .sparkles{overflow:hidden}
+.aureole{position:absolute;width:min(62vw,73vh);aspect-ratio:1;border:3px solid #fff;border-radius:50%;box-shadow:0 0 32px white,inset 0 0 32px white;animation:blossom 1.6s both}
+.aureole:after{content:"";position:absolute;inset:4%;border:2px dashed #fffc;border-radius:50%;animation:turn 65s linear infinite reverse}
+.wings{position:absolute;width:min(96vw,142vh);display:flex;justify-content:space-between;transform:translateY(-33%);filter:drop-shadow(0 0 14px white)}
+.wings svg{width:24%;transform-origin:bottom right;animation:unfurl 2.2s both}
+.wings svg+svg{scale:-1 1;transform-origin:bottom left}
+@keyframes unfurl{from{opacity:0;transform:scale(.15) rotate(-50deg)}65%{transform:rotate(8deg)}}
+@keyframes blossom{from{transform:scale(.1);opacity:0}75%{transform:scale(1.15)}}
+.crown{position:relative;font:900 min(9.7vw,14vh)/1 Georgia;letter-spacing:-.055em;color:#8a4505;filter:drop-shadow(0 3px 0 #fffc) drop-shadow(0 0 14px #fff);animation:glory 1.5s 2.8s both}
+.crown div:first-child{font-size:.4em;letter-spacing:.24em;margin-bottom:.35em}
+.crown span{display:inline-block;animation:scribe .62s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes scribe{from{opacity:0;filter:blur(8px);transform:translateY(.55em) scale(.4) rotate(-14deg)}}
+@keyframes glory{50%{transform:scale(1.07);color:#c77904;text-shadow:0 0 22px white}}
+#ending.stationery{display:block;background:radial-gradient(ellipse at top,#fff9cf,#f7cc80 80%,#eeb064);padding:64px 0 36px;overflow:auto}
+article{width:min(92%,740px);margin:auto;position:relative;padding:clamp(44px,7vw,76px) clamp(28px,6vw,74px) 40px;background:linear-gradient(95deg,#fffbec,#fffdf5 45%,#fcf4df);box-shadow:0 18px 48px #713b1938,3px 5px 0 #fff4d4;animation:openPaper 1.3s both;outline:none}
+article:before{content:"";position:absolute;inset:12px;border:3px double #c1934c80;pointer-events:none}
+.seal{position:absolute;top:-30px;left:calc(50% - 30px);width:60px;height:60px;border-radius:46% 52% 48% 51%;background:radial-gradient(at 35% 25%,#d35c40,#992d23 65%,#681617);box-shadow:0 4px 6px #53260b44,inset 0 0 0 5px #8d251d,inset 0 0 0 7px #df7254;color:#ffbca1;font:27px/60px Georgia;transform:rotate(-9deg)}
+#letter{white-space:pre-line;text-align:left;color:#493026;font:clamp(17px,2.3vw,20px)/1.72 Georgia,serif}
+#letter p:first-child,#letter p:last-child{font:italic 1.55em/1.4 'Segoe Script','Apple Chancery',Georgia,serif;color:#892e26}
+#letter p:first-child{margin-top:0}
+#letter p:last-child{text-align:right;margin:1.2em 0 .45em}
+#letter p:nth-last-child(2){font-style:italic;font-size:1.18em;color:#892e26}
+.again{font:600 16px 'Segoe UI',sans-serif;margin-top:26px;padding:12px 25px;border:1px solid #783607;border-radius:30px}
+@keyframes openPaper{from{opacity:0;transform:perspective(1000px) translateY(80px) rotateX(-12deg);transform-origin:top}}
+@media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}}
+.heaven .rays{inset:auto;width:145vmax;height:145vmax}
